@@ -96,3 +96,53 @@ public static long safeAbs(long value) {
 | Math.abs on int cast to long | Line 54 | Medium | No (false positive) | Optional |
 
 **Recommendation**: Fix Line 51 to handle the edge case properly, even though the probability is extremely low. This improves code robustness and satisfies SonarQube quality gates.
+
+---
+
+## Issue: Unused Import (java:S1128)
+
+### Location
+`src/main/java/com/dualdb/orderservice/config/DotEnvPropertySourceFactory.java` (Line 9)
+
+### SonarQube Rule
+**Rule**: `java:S1128` - Unused imports should be removed
+
+### Problem Explanation
+
+**The Issue:**
+- `java.util.Map` was imported but never used in the code
+- Unused imports clutter the code and reduce maintainability
+- They can cause confusion about what the class actually uses
+
+**Impact:**
+- **Severity**: Low
+- **Maintainability**: Reduces code clarity
+- **Best Practice**: Remove unused imports
+
+### Fix Applied
+
+**Before:**
+```java
+import java.io.IOException;
+import java.util.Map;  // ← Unused import
+```
+
+**After:**
+```java
+import java.io.IOException;
+// Removed unused import java.util.Map
+```
+
+### Verification
+
+- ✅ Import removed
+- ✅ Code compiles successfully
+- ✅ No functionality affected
+- ✅ SonarQube rule satisfied
+
+### Best Practice
+
+Always remove unused imports:
+- Use IDE "Optimize Imports" feature
+- Run SonarQube analysis regularly
+- Keep imports clean and minimal
