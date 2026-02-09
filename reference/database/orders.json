@@ -1,0 +1,113 @@
+[
+  {
+    "orderNumber": "ORD-001",
+    "customerId": "CUST-001",
+    "customerName": "John Doe",
+    "customerEmail": "john.doe@example.com",
+    "totalAmount": 1029.98,
+    "status": "CONFIRMED",
+    "items": [
+      {
+        "productId": "PROD-001",
+        "productName": "Laptop Computer",
+        "quantity": 1,
+        "price": 999.99,
+        "subtotal": 999.99
+      },
+      {
+        "productId": "PROD-002",
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "price": 29.99,
+        "subtotal": 29.99
+      }
+    ],
+    "createdAt": "2024-01-20T09:30:00Z",
+    "updatedAt": "2024-01-20T09:30:00Z"
+  },
+  {
+    "orderNumber": "ORD-002",
+    "customerId": "CUST-002",
+    "customerName": "Jane Smith",
+    "customerEmail": "jane.smith@example.com",
+    "totalAmount": 179.98,
+    "status": "PENDING",
+    "items": [
+      {
+        "productId": "PROD-003",
+        "productName": "Mechanical Keyboard",
+        "quantity": 1,
+        "price": 149.99,
+        "subtotal": 149.99
+      },
+      {
+        "productId": "PROD-002",
+        "productName": "Wireless Mouse",
+        "quantity": 1,
+        "price": 29.99,
+        "subtotal": 29.99
+      }
+    ],
+    "createdAt": "2024-01-21T14:15:00Z",
+    "updatedAt": "2024-01-21T14:15:00Z"
+  },
+  {
+    "orderNumber": "ORD-003",
+    "customerId": "CUST-003",
+    "customerName": "Robert Johnson",
+    "customerEmail": "robert.johnson@example.com",
+    "totalAmount": 449.98,
+    "status": "SHIPPED",
+    "items": [
+      {
+        "productId": "PROD-004",
+        "productName": "Monitor 27 inch",
+        "quantity": 1,
+        "price": 399.99,
+        "subtotal": 399.99
+      },
+      {
+        "productId": "PROD-005",
+        "productName": "USB-C Cable",
+        "quantity": 1,
+        "price": 19.99,
+        "subtotal": 19.99
+      },
+      {
+        "productId": "PROD-008",
+        "productName": "Laptop Stand",
+        "quantity": 1,
+        "price": 39.99,
+        "subtotal": 39.99
+      }
+    ],
+    "createdAt": "2024-01-22T11:45:00Z",
+    "updatedAt": "2024-01-22T11:45:00Z"
+  },
+  {
+    "orderNumber": "ORD-004",
+    "customerId": "CUST-001",
+    "customerName": "John Doe",
+    "customerEmail": "john.doe@example.com",
+    "totalAmount": 89.98,
+    "status": "DELIVERED",
+    "items": [
+      {
+        "productId": "PROD-006",
+        "productName": "Webcam HD",
+        "quantity": 1,
+        "price": 79.99,
+        "subtotal": 79.99
+      },
+      {
+        "productId": "PROD-007",
+        "productName": "Desk Lamp",
+        "quantity": 1,
+        "price": 49.99,
+        "subtotal": 49.99
+      }
+    ],
+    "createdAt": "2024-01-23T16:20:00Z",
+    "updatedAt": "2024-01-23T16:20:00Z"
+  }
+]

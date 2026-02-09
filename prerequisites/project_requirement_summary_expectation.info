@@ -1,0 +1,61 @@
+MongoDB Atlas for Order microservice:
+-------------------------------------
+URI: mongodb+srv://YOUR_MONGODB_USERNAME:YOUR_MONGODB_PASSWORD@YOUR_CLUSTER.mongodb.net/?appName=Cluster0
+Username: YOUR_MONGODB_USERNAME
+Password: YOUR_MONGODB_PASSWORD
+Database Name: order_db
+Collection Name: order
+
+
+MySQL Database for Order microservice:
+--------------------------------------
+Host: localhost
+Username:root
+Password: 
+Database Name: order_db
+Table Name: order
+
+
+Project Overview/Brief Summary:
+------------------------------
+Spring Boot Dual-DB Order Service is a suitable project name, as it highlights the order management focus with flexible MySQL or MongoDB switching via properties.
+
+Project Overview
+This setup uses Spring Boot's conditional configuration (@ConditionalOnProperty or profiles) to enable either JPA/Hibernate for MySQL or Spring Data MongoDB based on app.database=mysql or app.database=mongo in application.properties. Common service interfaces ensure flexible, shared code without duplication. The "entire code" routes dynamically to the active database at startup.
+​
+Key Dependencies (pom.xml)
+Add these for dual support:
+spring-boot-starter-data-jpa (MySQL/Hibernate)
+mysql-connector-j (driver)
+spring-boot-starter-data-mongodb (MongoDB)
+spring-boot-starter-web (REST)
+Exclude conflicting auto-configs if needed via spring.autoconfigure.exclude.
+
+Properties Configuration
+In application.properties:
+
+# Switch (use one)
+app.database=mysql
+# app.database=mongo
+
+# MySQL (when mysql=true or selected)
+spring.datasource.url=jdbc:mysql://localhost:3306/orderdb
+spring.datasource.username=root
+spring.datasource.password=password
+spring.jpa.hibernate.ddl-auto=update
+
+# MongoDB (when mongo=true or selected)
+spring.data.mongodb.uri=mongodb://localhost:27017/orderdb
+
+
+Expections:
+-----------
+* Anytime we should be able to switch the database without any code changes the functionality should work for Order microservice
+* Provide me sample database name, table/collection with sample queries to create it into the Database
+* Both the microservices should run in same port i.e, 8085
+* Keep the code cleaner, readability, testability, maintainability and scalability
+* Develop necessary code segregation for repository, mapper, controller, service etc., layers 
+* Prepare necessary CRUD operations for order and inventory related operation for our testing and this should interconnected each other
+* Provide me Postman collection to test all the Endpoints
+* Provide me the Swagger documentation for all possible endpoints
+* Develop necessary Unit Testing to test the Controller and Service layer using Mock/Stub data

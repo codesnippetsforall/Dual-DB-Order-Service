@@ -1,0 +1,84 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+# Database Switch Configuration
+# Use 'mysql' for MySQL database or 'mongo' for MongoDB
+# Switch between databases by changing this property and restarting the application
+# The application will automatically exclude the non-selected database's auto-configurations
+app:
+  database: ${APP_DATABASE:mysql}
+
+# MySQL Configuration (when app.database=mysql)
+spring:
+  datasource:
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/YOUR_DATABASE_NAME}
+    username: ${MYSQL_USERNAME:YOUR_MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD:YOUR_MYSQL_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: ${MYSQL_DDL_AUTO:update}
+    show-sql: ${MYSQL_SHOW_SQL:true}
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: ${MYSQL_FORMAT_SQL:true}
+  
+  # MongoDB Configuration (when app.database=mongo)
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb+srv://YOUR_MONGODB_USERNAME:YOUR_MONGODB_PASSWORD@YOUR_CLUSTER.mongodb.net/order_db?appName=Cluster0}
+      database: ${MONGODB_DATABASE:order_db}
+
+  application:
+    name: ${SPRING_APP_NAME:dual-db-order-service}
+
+# Swagger Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+
+# Actuator Configuration for Monitoring and Profiling
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,httptrace,threaddump,heapdump
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: false
+  metrics:
+    export:
+      prometheus:
+        enabled: false
+      # Elastic metrics export - conditionally enabled via ElasticMetricsConfig
+      # Set ELASTIC_METRICS_ENABLED=true in .env to enable
+      elastic:
+        enabled: ${ELASTIC_METRICS_ENABLED:false}
+        # These properties are only used when enabled=true
+        # When disabled, Elastic registry will not be created, preventing connection attempts
+        host: ${ELASTIC_HOST:https://my-observability-project-f82b02.es.us-central1.gcp.elastic.cloud}
+        port: ${ELASTIC_PORT:443}
+        api-key: ${ELASTIC_API_KEY:}
+        index: ${ELASTIC_METRICS_INDEX:metrics}
+        index-date-format: yyyy.MM.dd
+        timestamp-field-name: "@timestamp"
+        auto-create-index: ${ELASTIC_AUTO_CREATE_INDEX:true}
+        # Use HTTPS for Elastic Cloud
+        protocol: https
+        # Connection settings
+        connect-timeout: 5s
+        read-timeout: 10s
+        # Batch settings
+        batch-size: 1000
+        step: 60s
+    tags:
+      application: ${spring.application.name}
+      environment: ${ELASTIC_ENVIRONMENT:development}

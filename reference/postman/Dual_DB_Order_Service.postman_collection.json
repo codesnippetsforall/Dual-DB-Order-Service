@@ -1,0 +1,257 @@
+{
+	"info": {
+		"_postman_id": "dual-db-order-service",
+		"name": "Dual DB Order Service API",
+		"description": "Postman collection for testing Dual DB Order Service with MySQL and MongoDB support",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Inventory",
+			"item": [
+				{
+					"name": "Create Inventory",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productId\": \"PROD-006\",\n    \"productName\": \"Gaming Headset\",\n    \"description\": \"High-quality gaming headset with surround sound\",\n    \"quantity\": 25,\n    \"price\": 79.99,\n    \"category\": \"Electronics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Inventory",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Inventory by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Inventory by Product ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/product/PROD-001",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "product", "PROD-001"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Inventory",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"productId\": \"PROD-001\",\n    \"productName\": \"Laptop Computer\",\n    \"description\": \"High-performance laptop with 16GB RAM\",\n    \"quantity\": 45,\n    \"price\": 999.99,\n    \"category\": \"Electronics\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Inventory Quantity",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/product/PROD-001/quantity?quantity=40",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "product", "PROD-001", "quantity"],
+							"query": [
+								{
+									"key": "quantity",
+									"value": "40"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Inventory",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/inventory/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "inventory", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Create Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"customerId\": \"CUST-003\",\n    \"customerName\": \"Alice Johnson\",\n    \"customerEmail\": \"alice.johnson@example.com\",\n    \"totalAmount\": 179.98,\n    \"items\": [\n        {\n            \"productId\": \"PROD-003\",\n            \"productName\": \"Mechanical Keyboard\",\n            \"quantity\": 1,\n            \"price\": 149.99,\n            \"subtotal\": 149.99\n        },\n        {\n            \"productId\": \"PROD-002\",\n            \"productName\": \"Wireless Mouse\",\n            \"quantity\": 1,\n            \"price\": 29.99,\n            \"subtotal\": 29.99\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Orders",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Order by Order Number",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/order-number/ORD-001",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "order-number", "ORD-001"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"orderNumber\": \"ORD-001\",\n    \"customerId\": \"CUST-001\",\n    \"customerName\": \"John Doe Updated\",\n    \"customerEmail\": \"john.doe@example.com\",\n    \"totalAmount\": 1029.98,\n    \"status\": \"CONFIRMED\",\n    \"items\": [\n        {\n            \"productId\": \"PROD-001\",\n            \"productName\": \"Laptop Computer\",\n            \"quantity\": 1,\n            \"price\": 999.99,\n            \"subtotal\": 999.99\n        },\n        {\n            \"productId\": \"PROD-002\",\n            \"productName\": \"Wireless Mouse\",\n            \"quantity\": 1,\n            \"price\": 29.99,\n            \"subtotal\": 29.99\n        }\n    ]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Order Status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1/status?status=SHIPPED",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1", "status"],
+							"query": [
+								{
+									"key": "status",
+									"value": "SHIPPED"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Order",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["api", "orders", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8085",
+			"type": "string"
+		}
+	]
+}

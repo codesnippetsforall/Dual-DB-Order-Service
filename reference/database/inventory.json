@@ -1,0 +1,82 @@
+[
+  {
+    "productId": "PROD-001",
+    "productName": "Laptop Computer",
+    "description": "High-performance laptop with 16GB RAM, 512GB SSD, Intel i7 processor",
+    "quantity": 50,
+    "price": 999.99,
+    "category": "Electronics",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-002",
+    "productName": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse with 2.4GHz connectivity",
+    "quantity": 100,
+    "price": 29.99,
+    "category": "Electronics",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-003",
+    "productName": "Mechanical Keyboard",
+    "description": "RGB mechanical keyboard with Cherry MX switches",
+    "quantity": 75,
+    "price": 149.99,
+    "category": "Electronics",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-004",
+    "productName": "Monitor 27 inch",
+    "description": "4K UHD monitor with HDR support, 144Hz refresh rate",
+    "quantity": 30,
+    "price": 399.99,
+    "category": "Electronics",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-005",
+    "productName": "USB-C Cable",
+    "description": "High-speed USB-C cable, 6ft length, supports fast charging",
+    "quantity": 200,
+    "price": 19.99,
+    "category": "Accessories",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-006",
+    "productName": "Webcam HD",
+    "description": "1080p HD webcam with built-in microphone",
+    "quantity": 60,
+    "price": 79.99,
+    "category": "Electronics",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-007",
+    "productName": "Desk Lamp",
+    "description": "LED desk lamp with adjustable brightness and color temperature",
+    "quantity": 45,
+    "price": 49.99,
+    "category": "Accessories",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  },
+  {
+    "productId": "PROD-008",
+    "productName": "Laptop Stand",
+    "description": "Aluminum laptop stand with adjustable height and ventilation",
+    "quantity": 35,
+    "price": 39.99,
+    "category": "Accessories",
+    "createdAt": "2024-01-15T10:00:00Z",
+    "updatedAt": "2024-01-15T10:00:00Z"
+  }
+]
