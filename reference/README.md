@@ -27,6 +27,7 @@ reference/
 ├── PROFILING_QUICK_REFERENCE.md # Quick reference for profiling commands
 ├── PERFORMANCE_ENGINEERING_GUIDE.md # Performance engineering guide for Actuator endpoints
 ├── ACTUATOR_VIEWING_GUIDE.md   # How to view Spring Boot Actuator results
+└── SONARQUBE_ISSUES.md         # SonarQube code quality issues and fixes
 ├── ELASTIC_CLOUD_INTEGRATION.md # Elastic Cloud metrics integration guide
 └── ELASTIC_CLOUD_TEMPLATE_SETUP.md # Manual index template creation guide
 ```

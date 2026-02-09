@@ -47,11 +47,21 @@ public class MongoIdConverter {
                 result = (result << 8) | (hash[i] & 0xFF);
             }
             
-            // Ensure positive value
-            return Math.abs(result);
+            // Ensure positive value, handling Long.MIN_VALUE edge case
+            // Math.abs(Long.MIN_VALUE) returns Long.MIN_VALUE (still negative)
+            // So we handle it explicitly
+            if (result == Long.MIN_VALUE) {
+                return Long.MAX_VALUE;  // Use MAX_VALUE as fallback for MIN_VALUE
+            }
+            return result < 0 ? -result : result;
         } catch (NoSuchAlgorithmException e) {
             // Fallback to hashCode if MD5 is not available
-            return Math.abs((long) objectId.hashCode());
+            // Note: hashCode() returns int, casting to long makes it safe for Math.abs
+            // Integer.MIN_VALUE (-2,147,483,648) cast to long is not Long.MIN_VALUE
+            int hashCode = objectId.hashCode();
+            long hashCodeLong = (long) hashCode;
+            // Safe: hashCodeLong can never be Long.MIN_VALUE when cast from int
+            return hashCodeLong < 0 ? -hashCodeLong : hashCodeLong;
         }
     }
     
